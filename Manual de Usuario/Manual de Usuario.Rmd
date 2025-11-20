@@ -1,0 +1,680 @@
+---
+title: "MANUAL DE USUARIO – Sistema de Transporte Escolar"
+author: 
+date: 
+output: word_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## 1. Presentación
+
+**Titulo del proyecto:** Sistema de transporte escolar
+
+**Nombre del estudiante:** Jader Gutiérrez Areiza
+
+**Programa:** Ingeniería en sistemas
+
+**Semestre:** Sexto Semestre
+
+**Docente:** Jaider José Quintero Mendoza
+
+![](images/clipboard-2083489271.png){width="352"}
+
+------------------------------------------------------------------------
+
+## 2. Introducción
+
+El presente manual guía al usuario final en el uso del Sistema de Transporte Escolar, diseñado para gestionar estudiantes, rutas, buses, conductores, asistencias, incidentes, itinerarios y demás operaciones logísticas relacionadas con el transporte educativo.
+
+Este manual explica paso a paso cómo navegar por el sistema, realizar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) en cada módulo o tabla, y cómo interpretar los formularios, tablas y mensajes del sistema.
+
+------------------------------------------------------------------------
+
+## 3. Requisitos del Sistema
+
+### 3.1 Requisitos de Hardware
+
+-   Computador de escritorio o portátil moderno
+
+<!-- -->
+
+-   4GB RAM mínimo
+
+<!-- -->
+
+-   Procesador moderno
+
+### 3.2 Requisitos de Software
+
+-   Navegador actualizado.
+
+<!-- -->
+
+-   Frontend ejecutándose con Angular.
+
+<!-- -->
+
+-   Backend Django activo (<http://127.0.0.1:8000>)
+
+-   Iniciar la base de datos correspondiente a utilizar (MySQL, PostgreSQL, SQL Server u Oracle).
+
+------------------------------------------------------------------------
+
+## 4. Estructura del Sistema
+
+El sistema utiliza una interfaz compuesta por:
+
+1.  Encabezado (Header) .
+
+2.  Menú lateral (Aside).
+
+3.  Contenido principal.
+
+4.  Pie de página (Footer).
+
+![](images/clipboard-1384047545.png){width="554"}
+
+------------------------------------------------------------------------
+
+## 5. Navegación general
+
+### 5.1 Menú lateral
+
+El menú lateral contiene modulos dividos en accesos directos a:
+
+**Inicio**
+
+-   Pagina de bienvenida
+
+**Usuarios**
+
+-   Estudiantes
+
+-   Acudientes
+
+-   Conductores
+
+**Rutas y transporte**
+
+-   Rutas
+
+-   Buses
+
+-   Paradas
+
+-   Itinerarios
+
+**Asignaciones y asistencias**
+
+-   Asignaciones
+
+-   Asistencias
+
+**Operaciones y seguridad**
+
+-   Mantenimientos
+
+-   Incidentes
+
+![](images/clipboard-4149799389.png){width="222"}
+
+------------------------------------------------------------------------
+
+## 6. Módulos del Sistema (CRUD Completo)
+
+Cada módulo tiene las operaciones estándar del sistema:
+
+-   Listar
+
+-   Crear
+
+-   Editar
+
+-   Eliminar
+
+A continuación, se documenta cada módulo:
+
+### 6.1 Estudiantes
+
+#### 6.1.1 Lista de Estudiantes
+
+Aquí se verán todos los estudiantes registrados.
+
+![](images/clipboard-3969564521.png)
+
+#### 6.1.2 Crear Estudiante
+
+Para crear un estudiante debes:
+
+-   Presionar "Nuevo Estudiante"
+
+<!-- -->
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-3262563067.png){width="164"}
+
+#### 6.1.3 Editar Estudiante
+
+Para editar un estudiante debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-3145007356.png){width="176"}
+
+#### 6.1.4 Eliminar Estudiante
+
+Para eliminar un estudiante debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-1521020895.png){width="293"}
+
+### 6.2 Acudientes
+
+#### 6.2.1 Lista de acudientes
+
+Aquí se verán todos los estudiantes registrados.
+
+![](images/clipboard-1094061236.png)
+
+#### 6.2.2 Crear acudiente
+
+Para crear un acudiente debes:
+
+-   Presionar "Nuevo acudiente"
+
+<!-- -->
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-1344156996.png){width="168"}
+
+#### 6.2.3 Editar acudiente
+
+Para editar un acudiente debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-498256524.png){width="169"}
+
+#### 6.2.4 Eliminar Acudiente
+
+Para eliminar un acudiente debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-402598927.png){width="153"}
+
+### 6.3 Conductores
+
+#### 6.3.1 Lista de conductores
+
+Aquí se verán todos los conductores registrados.
+
+![](images/clipboard-3414397971.png)
+
+#### 6.3.2 Crear conductor
+
+Para crear un conductor debes:
+
+-   Presionar "Nuevo conductor"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-2553619603.png){width="169"}
+
+#### 6.3.3 Editar conductor
+
+Para editar un conductor debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-3666201078.png){width="170"}
+
+#### 6.3.4 Eliminar Conductor
+
+Para eliminar un conductor debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-584028787.png){width="217"}
+
+### 6.4 Rutas
+
+#### 6.4.1 Lista de rutas
+
+Aquí se verán todos las rutas registradas.
+
+![](images/clipboard-7688114.png)
+
+#### 6.2.2 Crear rutas
+
+Para crear una ruta debes:
+
+-   Presionar "Nueva ruta"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-3180730214.png){width="202"}
+
+#### 6.4.3 Editar rutas
+
+Para editar una ruta debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-2098597886.png){width="201"}
+
+#### 6.2.4 Eliminar ruta
+
+Para eliminar una ruta debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+### 6.5 Buses
+
+#### 6.5.1 Lista de buses
+
+Aquí se verán todos los buses registrados.
+
+![](images/clipboard-2662230986.png)
+
+#### 6.5.2 Crear buses
+
+Para crear un bus debes:
+
+-   Presionar "Nuevo bus"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-2101053882.png){width="170"}
+
+#### 6.5.3 Editar bus
+
+Para editar un bus debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-2256383290.png){width="170"}
+
+#### 6.5.4 Eliminar bus
+
+Para eliminar un bus debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-3062710298.png){width="220"}
+
+### 6.6 Paradas
+
+#### 6.6.1 Lista de paradas
+
+Aquí se verán todos las paradas registrados.
+
+![](images/clipboard-189825433.png)
+
+#### 6.6.2 Crear parada
+
+Para crear una parada debes:
+
+-   Presionar "Nueva parada"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-2100427539.png){width="194"}
+
+#### 6.6.3 Editar parada
+
+Para editar una parada debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-93889466.png){width="200"}
+
+#### 6.6.4 Eliminar Parada
+
+Para eliminar una parada debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-2174136949.png){width="212"}
+
+### 6.7 Itinerario
+
+#### 6.7.1 Lista de itinerarios
+
+Aquí se verán todos los itinerarios registrados.
+
+![](images/clipboard-531914853.png)
+
+#### 6.7.2 Crear itinerario
+
+Para crear un itinerario debes:
+
+-   Presionar "Nuevo itinerario"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-2224505689.png){width="190"}
+
+#### 6.7.3 Editar itinerario
+
+Para editar un itinerario debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-2460343424.png){width="204"}
+
+#### 6.2.4 Eliminar itinerario
+
+Para eliminar un itinerario debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-1583381988.png){width="302"}
+
+### 6.8 Asignaciones
+
+#### 6.8.1 Lista de asignaciones
+
+Aquí se verán todos las asignaciones registradas.
+
+![](images/clipboard-2764323666.png)
+
+#### 6.8.2 Crear asignaciones
+
+Para crear una asignación debes:
+
+-   Presionar "Nueva asignación"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-229991694.png){width="269"}
+
+#### 6.8.3 Editar asignación
+
+Para editar una asignación debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-4113145904.png){width="230"}
+
+#### 6.8.4 Eliminar Asignacion
+
+Para eliminar una asignación debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-2190721281.png){width="324" height="106"}
+
+### 6.9 Asistencias
+
+#### 6.9.1 Lista de asistencias
+
+Aquí se verán todos las asistencias registradas.
+
+![](images/clipboard-1624905011.png){width="604"}
+
+#### 6.9.2 Crear asistencia
+
+Para crear una asistencia debes:
+
+-   Presionar "Nuevo asistencia"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-603807940.png){width="222"}
+
+#### 6.9.3 Editar asistencia
+
+Para editar una asistencia debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-661516817.png){width="194"}
+
+#### 6.2.4 Eliminar Asistencia
+
+Para eliminar una asistencia debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-4045152599.png){width="312"}
+
+### 6.10 Mantenimientos
+
+#### 6.10.1 Lista de mantenimientos
+
+Aquí se verán todos los mantenimientos registrados.
+
+![](images/clipboard-1290696156.png)
+
+#### 6.10.2 Crear mantenimiento
+
+Para crear un mantenimiento debes:
+
+-   Presionar "Nuevo mantenimiento"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-1253205584.png){width="197"}
+
+#### 6.10.3 Editar mantenimiento
+
+Para editar un mantenimiento debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-3020204148.png){width="172"}
+
+#### 6.10.4 Eliminar Mantenimiento
+
+Para eliminar un mantenimiento debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-489882640.png){width="269"}
+
+### 6.11 Incidentes
+
+#### 6.11.1 Lista de incidentes
+
+Aquí se verán todos los incidentes registrados.
+
+![](images/clipboard-664602557.png)
+
+#### 6.11.2 Crear incidentes
+
+Para crear un incidentes debes:
+
+-   Presionar "Nuevo incidente"
+
+-   Diligenciar formulario
+
+-   Guardar registro
+
+![](images/clipboard-1820830509.png){width="195"}
+
+#### 6.11.3 Editar Incidente
+
+Para editar un incidente debes:
+
+-   En el lateral de acciones presionar "editar".
+
+-   Diligenciar el formulario
+
+-   Presionar guardar
+
+![](images/clipboard-2978781203.png){width="205"}
+
+#### 6.2.4 Eliminar Incidente
+
+Para eliminar un incidente debes:
+
+-   En el lateral de acciones presionar "borrar".
+
+-   Confirmar
+
+![](images/clipboard-4079135714.png){width="328"}
+
+---
+
+## 7. Formularios del Sistema
+
+Los formularios constituyen la principal interfaz de interacción del usuario con el sistema. Aquí se registran, editan y actualizan los datos de cada módulo (Estudiantes, Conductores, Rutas, Itinerarios, etc.).Todos los formularios comparten una estructura uniforme para facilitar la experiencia del usuario.
+
+### 7.1 Estructura General
+
+Cada formulario del sistema está compuesto por:
+
+-   **Campos de texto:** nombre, dirección, placa, descripción.
+
+<!-- -->
+
+-    **Campos numéricos:** capacidad, teléfono.
+
+<!-- -->
+
+-    **Campos fecha y hora:** fecha de asignación, hora de itinerario.
+
+<!-- -->
+
+-    **Desplegables dinámicos (Select):** conductor, ruta, estudiante, bus.
+
+    Estos selects cargan automáticamente información desde el backend mediante peticiones.
+
+### 7.2 Validaciones
+
+Todos los formularios implementan validaciones usando Angular Reactive Forms:
+
+-    **Campos obligatorios**: requieren que el usuario ingrese un valor válido.
+
+-    **Validación numérica**: valores mínimos y rangos permitidos.
+
+-    **Validación lógica**: selección obligatoria de elementos relacionados (ej. seleccionar un conductor para un bus).
+
+### 7.3 Botones del Formulario
+
+Cada formulario opera con dos botones principales:
+
+#### Guardar / Actualizar
+
+Envía los datos al backend y crea o actualiza el registro.
+
+![](images/clipboard-3852244720.png)
+
+#### Cancelar
+
+Redirige al usuario nuevamente al listado del módulo sin guardar cambios.
+
+![---](images/clipboard-2341070069.png)
+
+## 8. Glosario
+
+1.  **CRUD:** Operaciones básicas: Crear, Leer, Actualizar y Eliminar registros.
+
+2.  **Backend:** Parte del sistema que maneja la lógica del servidor, base de datos y API (Django).
+
+3.  **Fronted:** Interfaz con la que interactúa el usuario, desarrollada en Angular.
+
+4.  **API REST:** Mecanismo mediante el cual el frontend se comunica con el backend utilizando peticiones HTTP.
+
+5.  **Formulario:** Conjunto de campos destinados al registro o actualización de información.
+
+6.  **Registro:** Conjunto de datos almacenados en la base de datos (ejemplo: un estudiante).
+
+7.  **PrimeNG:** Biblioteca de componentes UI usada para tablas, botones, paneles y notificaciones.
+
+    ---
+
+## 9. Conclusión
+
+El software de Sistema de Transporte Escolar funciona para la gestión completa de los procesos relacionados con la movilidad de estudiantes. Esto a través de una estructura en base a Angular (frontend) y Django (backend), el sistema permite realizar operaciones CRUD en cada uno de los módulos esenciales, garantizando uniformidad, escalabilidad y mantenibilidad.
+
+El uso de componentes, formularios y una interfaz que contribuye a que el usuario final pueda manejarlo de forma ágil y sin complicaciones. La integración de PrimeNG le aporta un diseño visual, con tablas interactivas, menús organizados que guían al usuario.
+
+En general, este sistema representa una herramienta de apoyo significativa para la administración del transporte escolar, mejorando la organización de los procesos.

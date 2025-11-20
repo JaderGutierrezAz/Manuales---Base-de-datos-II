@@ -1,0 +1,492 @@
+---
+title: "SYSTEM DOCUMENTATION"
+author: ""
+date: ""
+output: word_document
+---
+
+## 1. Proyect Information
+
+**Proyect Name:** School Transportation Management Sytem
+
+**Student Name:** Jader Gutiérrez Areiza
+
+**Course:** Systems Engineering - Database
+
+**Semester:** 2025-2
+
+**Date:** 20/11/2025
+
+**Instructor:** Jaider Jose Quintero Mendoza
+
+------------------------------------------------------------------------
+
+**Short Project Description**
+
+This project is a comprehensive school transport management system that allows you to manage students, guardians, drivers, routes, buses, stops, itineraries, assignments, attendance, maintenance, and incidents.
+
+Its structure includes a backend that uses different database engines such as MySQL, PostgreSQL, SQL Server, and Oracle. It also includes Django REST Framework and a fully functional frontend built with Angular.
+
+The system supports complete CRUD operations for practical management, with an intuitive and simple design.
+
+------------------------------------------------------------------------
+
+## 2. System Architecture Overview
+
+### 2.1 Architecture Description
+
+The system follows a client-database architecture:
+
+1.  The Angular frontend handles navigation, interactive CRUD forms, tables, validation, and design.
+
+2.  The Django REST Framework backend exposes authenticated REST APIs.
+
+3.  MySQL, PostgreSQL, SQL Server, and Oracle database engines allow all persistent data or records to be stored.
+
+4.  HTTP/JSON is used to communicate between frontend and backend.
+
+5.  The frontend consumes the REST endpoints through Angular services using HttpClient.
+
+### 2.2 Echnologies Used
+
+**Frontend:**
+
+-   Angular 20.3 (independent components)
+
+-   PrimeNG (UI components)
+
+-   TailwindCSS
+
+-   TypeScript
+
+**Backend**
+
+-   Django
+
+-   Django REST Framework
+
+-   JWT authentication
+
+**Database**
+
+-   MySQL
+
+-   PostgreSQL
+
+-   Microsoft SQL Server
+
+-   Oracle
+
+**Additional tools**
+
+-   Visual Studio Code
+
+-   GitHub
+
+### 2.3 Visual explanation of the system's operation
+
+![](images/2.3 Visual explanation of the system’s operation.png){width="180"}
+
+------------------------------------------------------------------------
+
+## 3. Database Documentation
+
+### 3.1 Database Description
+
+The database stores all the elements involved in the school transportation system. It comprises 11 main modules:
+
+-   Students
+
+-   Guardians
+
+-   Drivers
+
+-   Buses
+
+-   Routes
+
+-   Stops
+
+-   Itineraries
+
+-   Assignments
+
+-   Attendances
+
+-   Maintenances
+
+-   Incidents
+
+Each module includes CRUD operations.
+
+### 3.2 ERD - Entity Relatioship Diagram
+
+![](images/Diagrama%20Entidad-R.png)
+
+### 3.3 Logical Model
+
+-   Foreign keys enforce referential integrity
+
+-   Most relationships: 1:N and N:1
+
+### 3.4 Physical Model (Tables)
+
+| Table    | Column      | Type    | PK/FK | Description      |
+|----------|-------------|---------|-------|------------------|
+| students | id          | int     | PK    | students_id      |
+|          | name        | varchar |       | Not null         |
+|          | grade       | varchar |       |                  |
+|          | address     | varchar |       |                  |
+|          | guardian_id | int     | FK    | Linked guardians |
+
+|           | Column       | Type    | PK/FK | Description  |
+|-----------|--------------|---------|-------|--------------|
+| guardians | id           | int     | PK    | guardians_id |
+|           | name         | varchar |       | Not null     |
+|           | phone        | varchar |       |              |
+|           | relationship | varchar |       |              |
+
+|         | Column  | Type    | PK/FK | Description |
+|---------|---------|---------|-------|-------------|
+| drivers | id      | int     | PK    | drivers_id  |
+|         | name    | varchar |       | Not null    |
+|         | phone   | varchar |       |             |
+|         | license | varchar |       |             |
+
+|       | Column    | Type    | PK/FK | Description      |
+|-------|-----------|---------|-------|------------------|
+| buses | id        | int     | PK    | buses_id         |
+|       | capacity  | int     |       |                  |
+|       | plate     | varchar |       |                  |
+|       | driver_id | int     | FK    | Assigned drivers |
+
+|        | Column | Type    | PK/FK | Description    |
+|--------|--------|---------|-------|----------------|
+| routes | id     | int     | PK    | routes_id      |
+|        | name   | varchar |       |                |
+|        | bus_id | int     | FK    | Assigned buses |
+
+|                    | Column     | Type | PK/FK | Description           |
+|--------------------|------------|------|-------|-----------------------|
+| routes_assignments | id         | int  | PK    | routes_assignments_id |
+|                    | date       | date |       | Not null              |
+|                    | student_id | int  | FK    | Assigned students     |
+|                    | bus_id     | int  | FK    | Assigned buses        |
+
+|       | Column   | Type    | PK/FK | Description   |
+|-------|----------|---------|-------|---------------|
+| stops | id       | int     | PK    | stops_id      |
+|       | name     | varchar |       | Not null      |
+|       | address  | varchar |       |               |
+|       | route_id | int     | FK    | Linked routes |
+
+|             | Column   | Type    | PK/FK | Description    |
+|-------------|----------|---------|-------|----------------|
+| itineraries | id       | int     | PK    | itineraries_id |
+|             | day      | varchar |       | Not null       |
+|             | hour     | time    |       |                |
+|             | route_id | int     | FK    | Related route  |
+
+|           | Column   | Type    | PK/FK | Description  |
+|-----------|----------|---------|-------|--------------|
+| incidents | id       | int     | PK    | incidents_id |
+|           | date     | date    |       | Not null     |
+|           | hour     | time    |       |              |
+|           | severity | varchar |       |              |
+|           | bus_id   | int     | FK    | Linked bus   |
+
+|                  | Column | Type    | PK/FK | Description         |
+|------------------|--------|---------|-------|---------------------|
+| bus_maintenances | id     | int     | PK    | bus_maintenances_id |
+|                  | date   | date    |       | Not null            |
+|                  | hour   | time    |       |                     |
+|                  | type   | varchar |       | Not null            |
+|                  | bus_id | int     | FK    | Linked bus          |
+
+|             | Column     | Type    | PK/FK | Description     |
+|-------------|------------|---------|-------|-----------------|
+| attendances | id         | int     | PK    | attendances_id  |
+|             | date       | date    |       | Not null        |
+|             | presence   | tinyint |       | Not null        |
+|             | route_id   | int     | FK    | Linked routes   |
+|             | student_id | int     | FK    | Linked students |
+
+------------------------------------------------------------------------
+
+## 4. Use Cases – CRUD
+
+### 4.1 Use cases: Create
+
+**Actor:** Admin
+
+**Description:** Allows entry of a new record
+
+**Preconditions:**
+
+-   Valid session.
+
+-   Required fields completed.
+
+**Postconditions:**
+
+-   New record stored in database
+
+**Main flow:**
+
+-   User clicks *“Nuevo”*
+-   Form appears centered on screen
+-   User fills form
+-   User submits
+-   Backend validates and stores
+-   Table updates automatically
+
+### 4.2 Use cases: Read
+
+**Actor:** Admin
+
+**Description:** Allows the user to view all records of an entity (Students, Drivers, Buses, Itineraries, etc.)
+
+**Preconditions:**
+
+-   The backend API is available.
+
+-   The user is on the corresponding GetAll page.
+
+-   There is at least one record stored in the database.
+
+**Postconditions:**
+
+-   The system displays an updated list of all records.
+-   Any change (create/update/delete) is reflected after reloading or refreshing.
+
+**Main flow:**
+
+-   The user navigates to the table.
+
+-   The Angular component triggers ngOnInit().
+
+-   The service executes getAll() via HttpClient.
+
+-   The backend returns the list of records.
+
+-   The Angular component assigns the data to a table.
+
+-   The user sees the complete list.
+
+### 4.3 Use cases: Update
+
+**Actor:** Admin
+
+**Description:** Allows the user to modify an existing record through a pre-filled update form.
+
+**Preconditions:**
+
+-   The record must exist in the database.
+
+-   The user accesses a route like /entity/edit/:id.
+
+-   The backend is running.
+
+**Postconditions:**
+
+-   The record is updated in the database.
+
+<!-- -->
+
+-   The updated data appears in the list.
+
+**Main flow:**
+
+-   User clicks on “Edit”.
+
+-   Angular navigates to /entity/edit/:id.
+
+-   ngOnInit() extracts the id.
+
+-   The service executes getOne(id) and loads the form with existing data.
+
+-   The user edits fields and presses “Actualizar”.
+
+-   The service calls update(id, body) to the REST API.
+
+-   Backend updates the database and returns success response.
+
+-   User is redirected to the list view.
+
+### 4.4 Use cases: Delete
+
+**Actor:** Admin
+
+**Description:** Allows the user to remove a specific record via a confirmation dialog.
+
+**Preconditions:**
+
+-   The record must exist.
+
+<!-- -->
+
+-   The user must confirm deletion.
+
+**Postconditions:**
+
+-   The record is permanently removed.
+
+-   The frontend refreshes the list.
+
+**Main flow:**
+
+-   User clicks the trash icon on the table.
+
+-   PrimeNG shows a confirmation dialog.
+
+-   If user accepts: Angular service calls `delete(id)` to the API.
+
+-   Backend deletes the record from the database.
+
+-   Angular updates the table automatically using `getAll()`.
+
+------------------------------------------------------------------------
+
+## 5. Backend Documentation
+
+### 5.1 Backend Architecture
+
+-   Django project divided by applications
+
+-   Each module contains models, serializers, views, and URL routes
+
+-   Django REST Framework exposes every CRUD endpoint
+
+### 5.2 Folder Structure
+
+![](images/Captura%20de%20pantalla%202025-11-19%20023616.png){width="196"}
+
+### 5.3 API Documentation (REST)
+
+**Method Path:**
+
+-   GET /api/users/students/:id
+
+-   POST api/users/students/
+
+-   PUT api/users/students/:id
+
+-   DELETE api/users/students/:id
+
+**Purpose:**
+
+Execute CRUD operations for system entities through REST endpoints.
+
+**Request Body Example:**
+
+{
+
+"name": "Juan Pérez",
+
+"grade": "10",
+
+"guardian_id": 5
+
+}
+
+**Responses:**
+
+{ "id": 1,
+
+"name": "Juan Pérez",
+
+"grade": "10",
+
+"guardian": { ... } }
+
+-   201 Created
+
+Returned when creating new records.
+
+-   400 Bad Request
+
+Invalid data.
+
+-   404 Not Found
+
+Record does not exist.
+
+-   500 Internal Server Error
+
+Unexpected issue in backend.
+
+### 5.4 REST Client
+
+**The system was tested using:**
+
+**Tool:**
+
+-   vsCode extension called REST CLIENT
+
+-   The following was tested:
+
+-   CRUD endpoints for each module.
+
+-   Error handling.
+
+-   Serialization and relationships between models.
+
+**This is important because:**
+
+-   It validates backend responses before connecting Angular.
+
+-   It ensures that request formats match expectations.
+
+------------------------------------------------------------------------
+
+## 6. Frontend Documentation
+
+### 6.1 Technical Frontend Documentation
+
+**Framework Used:**
+
+Angular 20.3 (Standalone Components)
+
+**Folder Structure:**
+
+![](images/clipboard-2322986095.png){width="194"}
+
+![](images/clipboard-3882500383.png){width="194"}
+
+![](images/clipboard-2419956327.png){width="190"}
+
+### 6.2 Visual explanation of the system’s operation
+
+![](images/6.2%20Visual%20explanation%20of%20the%20system’s%20operation.png){width="549"}
+
+## 7. Frontend–Backend Integration
+
+The Angular services communicate with REST API:
+
+These are located in "src/app/services/ " For example:
+
+-   /itineraries.service.ts
+
+-   /students.service.ts
+
+-   /drivers.service.ts
+
+Within these files are algorithm fragments such as this one:
+
+getAll(): Observable\<AttendanceResponseI[]\> {
+
+return this.http.get\<PaginatedResponse<AttendanceResponseI>\>(`${this.base}/`).pipe(
+
+map(res =\> res.results),
+
+tap(data =\> this.subject.next(data)),
+
+catchError(error =\> throwError(() =\> error)) );
+
+}
+
+------------------------------------------------------------------------
+
+## 8. Conclusions & Recommendations
+
+The School Transportation System is a robust, modular, and scalable solution that allows for the efficient management of all elements involved in the operation of school routes. Thanks to its architecture based on Angular for the frontend, Django REST Framework for the backend, and various database engines, the system maintains a clear separation of responsibilities, ensuring good maintainability and a well-structured workflow.
